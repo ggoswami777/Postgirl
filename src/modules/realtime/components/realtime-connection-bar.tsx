@@ -78,8 +78,8 @@ const RealtimeConnectionBar = () => {
         return status
     }
   }
-
-  const handleKeyPress=()={}
+  const onConnect=()=>{}
+  const handleKeyPress=()=>{}
   return (
     <div className='flex flex-row items-center justify-between bg-zinc-900 rounded-md px-2 py-2 w-full'>
       <div className='flex flex-row items-center gap-2 flex-1'>
@@ -91,6 +91,40 @@ const RealtimeConnectionBar = () => {
           className='flex-1 bg-zinc-800 text-white placeholder:text-zinc-500'
           disabled={status==='connecting'||status==='reconnecting'}
         />
+      </div>
+      <div className="flex items-center gap-2">
+        <div className="flex px-2 flex-col items-end text-xs text-zinc-400">
+          <div className="flex items-center gap-1">
+            <div className={`w-2 h-2 rounded-full ${status==='connected'?'bg-green-500':status==='connecting'||status==='reconnecting'?'bg-yellow-500': status==='error'?'bg-red-500':'bg-zinc-500'}`}>
+              <span className="capitalize">{getStatusText()}</span>
+            </div>
+            {
+              connectedUrl && (
+                <div className="text-[10px] text-zinc-500 max-w-32 truncate">
+                  {connectedUrl}
+                </div>
+              )
+            }
+            {
+              error && (
+                <div className="text-[10px] text-red-400 max-w-32 truncate">
+                  {error}
+                </div>
+              )
+            }
+          </div>
+          <Button 
+          type="button"
+          onClick={onConnect}
+          disabled={status==='connecting'||status==='reconnecting'}
+          className={`ml-2 text-white font-bold transition-colors ${getConnectionColor()}`}
+          >
+            <span className="flex items-center gap-2">
+              {getConnectionIcon()}
+              {getButtonText()}
+            </span>
+          </Button>
+        </div>
       </div>
     </div>
   )
